@@ -1,0 +1,96 @@
+body.light-theme {
+  background: linear-gradient(135deg, #f0f4f8 0%, #d9e2ec 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+body.dark-theme {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Анимация "потоков" */
+body.light-theme::before,
+body.dark-theme::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+  animation: flow 15s infinite linear;
+  z-index: -1;
+}
+
+body.dark-theme::before {
+  background: radial-gradient(circle, rgba(100, 100, 150, 0.1) 0%, transparent 70%);
+}
+
+@keyframes flow {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50%, 50%); }
+}
+
+.navbar {
+  z-index: 1000; /* Чтобы навигация была поверх фона */
+}
+
+.content {
+  padding: 20px;
+  position: relative;
+  z-index: 10;
+}
+
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-theme .dashboard-card {
+  background: rgba(30, 30, 40, 0.9);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+
+.theme-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.theme-icon {
+  font-size: 1.2rem;
+}
+
+.ios-slider {
+  width: 60px;
+  height: 30px;
+  background: #ccc;
+  border-radius: 15px;
+  appearance: none;
+  outline: none;
+  transition: background 0.3s;
+}
+
+.ios-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: #FFD700;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+body.dark-theme .ios-slider {
+  background: #444;
+}
+
+body.dark-theme .ios-slider::-webkit-slider-thumb {
+  background: #FFD700;
+}
